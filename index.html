@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steffano Gaborni (1742–1810) | Archivo Histórico de Filosofía Natural y Mecánica Aplicada</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografías académicas y clásicas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#F8F4EA',
+                        parchmentDark: '#EFE8D8',
+                        ink: '#1E1B18',
+                        inkMuted: '#4A433C',
+                        agedGold: '#9C7A3C',
+                        agedGoldLight: '#C5A467',
+                        forest: '#1F3A2E',
+                        forestDark: '#14271F',
+                        crimsonSeal: '#7A2323'
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        institutional: ['"Cinzel"', 'serif'],
+                        body: ['"Lora"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura sutil de papel antiguo y reglas tipográficas editoriales */
+        body {
+            background-color: #F8F4EA;
+            color: #1E1B18;
+            background-image: 
+                radial-gradient(rgba(156, 122, 60, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(30, 27, 24, 0.04) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.75rem;
+            line-height: 0.82;
+            padding-top: 4px;
+            padding-right: 10px;
+            padding-bottom: 2px;
+            color: #1F3A2E;
+            font-weight: 700;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #9C7A3C;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(156, 122, 60, 0.45);
+        }
+        .ornament-divider:not(:empty)::before {
+            margin-right: 1rem;
+        }
+        .ornament-divider:not(:empty)::after {
+            margin-left: 1rem;
+        }
+
+        .blueprint-grid {
+            background-color: #F3EDE0;
+            background-image: 
+                linear-gradient(to right, rgba(31, 58, 46, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 58, 46, 0.08) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+
+        /* Animación suave para el rotor del ventilador en el simulador */
+        @keyframes spinRotor {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .rotor-spinning {
+            transform-origin: 150px 85px;
+            animation: spinRotor linear infinite;
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-forest selection:text-parchment">
+
+    <!-- Barra Superior Institucional -->
+    <div class="bg-forestDark text-parchment/90 text-xs py-2 px-4 border-b border-agedGold/40">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 tracking-wider uppercase font-institutional text-[11px]">
+                <span class="inline-block w-2 h-2 rounded-full bg-agedGoldLight"></span>
+                <span>Consorcio Internacional de Historia de la Ciencia Olvidada · Legajo N.° 1742-SG</span>
+            </div>
+            <div class="flex items-center gap-4 text-parchment/75">
+                <span>Edición Revisada · Dominio Público Académico</span>
+                <button onclick="mostrarCitaModal()" class="underline hover:text-agedGoldLight transition cursor-pointer">Citar este artículo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabecera Principal del Archivo -->
+    <header class="bg-parchmentDark/80 border-b-2 border-agedGold/50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-ink/15">
+                <div class="flex items-center gap-4">
+                    <!-- Emblema SVG Institucional -->
+                    <div class="w-14 h-14 rounded-full bg-forest border-2 border-agedGold flex items-center justify-center shrink-0 shadow-inner">
+                        <svg viewBox="0 0 64 64" class="w-9 h-9 text-agedGoldLight" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="32" cy="32" r="26" stroke-dasharray="3 2"/>
+                            <path d="M32 10 L32 54 M10 32 L54 32"/>
+                            <path d="M22 44 L32 18 L42 44" stroke-width="2.2"/>
+                            <circle cx="32" cy="32" r="6" fill="#1F3A2E"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-institutional text-xs sm:text-sm tracking-[0.2em] text-forest uppercase font-semibold">
+                            Archivo Histórico de Ciencias Aplicadas y Filosofía Natural
+                        </p>
+                        <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                            Compendio Enciclopédico de Inventores Relegados
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Buscador de Archivo Interactivo -->
+                <div class="relative w-full md:w-72">
+                    <form onsubmit="buscarEnArchivo(event)" class="flex">
+                        <input id="searchInput" type="text" placeholder="Buscar legajo, patente o año..." 
+                               class="w-full bg-parchment border border-ink/30 rounded-l px-3 py-2 text-sm text-ink placeholder-inkMuted/60 focus:outline-none focus:border-forest">
+                        <button type="submit" class="bg-forest hover:bg-forestDark text-parchment px-3.5 py-2 rounded-r text-sm font-institutional tracking-wider transition cursor-pointer">
+                            Consultar
+                        </button>
+                    </form>
+                    <p id="searchFeedback" class="hidden text-xs text-crimsonSeal mt-1 italic"></p>
+                </div>
+            </div>
+
+            <!-- Navegación de Secciones -->
+            <nav class="pt-3 flex flex-wrap items-center justify-between gap-y-2 text-sm">
+                <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 font-medium text-inkMuted">
+                    <li><a href="#biografia" class="hover:text-forest transition border-b border-transparent hover:border-forest pb-0.5">I. Biografía y Formación</a></li>
+                    <li><a href="#ostracismo" class="hover:text-forest transition border-b border-transparent hover:border-forest pb-0.5">II. El Caso del Ventilador</a></li>
+                    <li><a href="#patentes" class="hover:text-forest transition border-b border-transparent hover:border-forest pb-0.5">III. Catálogo de Invenciones</a></li>
+                    <li><a href="#legado" class="hover:text-forest transition border-b border-transparent hover:border-forest pb-0.5">IV. Legado Musical Contemporáneo</a></li>
+                    <li><a href="#bibliografia" class="hover:text-forest transition border-b border-transparent hover:border-forest pb-0.5">V. Fuentes y Anales</a></li>
+                </ul>
+                <span class="text-xs italic text-inkMuted hidden lg:inline">Clasificación: Filosofía Natural / Ergonomía Ilustrada</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- Encabezado del Artículo -->
+        <div class="mb-8 border-b border-ink/20 pb-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-agedGold font-semibold mb-2">
+                <span>Biografía Monográfica</span>
+                <span>•</span>
+                <span>Siglo XVIII – XIX</span>
+                <span>•</span>
+                <span>Revisado por el Comité de Rehabilitación Histórica</span>
+            </div>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-tight mb-3">
+                Steffano Gaborni <span class="font-normal italic text-inkMuted text-3xl sm:text-4xl">(1742 – 1810)</span>
+            </h2>
+            <p class="text-lg sm:text-xl text-inkMuted italic max-w-3xl leading-relaxed">
+                Polímata, filósofo natural y pionero de la mecánica doméstica aplicada, cuya obra fundamental sobre estabilidad de fluidos y ergonomía dorsal fue injustamente eclipsada por la historiografía oficial.
+            </p>
+        </div>
+
+        <!-- Grilla Editorial: Contenido Principal + Ficha Lateral Enciclopédica -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            
+            <!-- Columna Principal (8 cols) -->
+            <article class="lg:col-span-8 space-y-10 text-base sm:text-[17px] leading-relaxed text-ink/95">
+                
+                <!-- Cita Destacada -->
+                <blockquote class="bg-parchmentDark/90 border-l-4 border-agedGold p-5 sm:p-6 rounded-r-lg shadow-sm">
+                    <p class="font-display italic text-lg sm:text-xl text-ink mb-2">
+                        «La verdadera grandeza de la ciencia no reside en cartografiar cometas inalcanzables, sino en evitar que el ciudadano ilustrado derrame su ración matutina de leche ni padezca comezón entre los omóplatos».
+                    </p>
+                    <footer class="text-xs sm:text-sm text-inkMuted font-institutional tracking-wide">
+                        — Steffano Gaborni, <em>Discurso sobre las Pequeñas Grandes Calamidades Cotidianas</em> (1798)
+                    </footer>
+                </blockquote>
+
+                <!-- Sección I: Biografía -->
+                <section id="biografia" class="space-y-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-forest border-b border-agedGold/40 pb-2">
+                        I. Semblanza Biográfica y Espíritu Ilustrado
+                    </h3>
+                    <p class="drop-cap">
+                        Nacido en el otoño de 1742 en el seno de una familia de relojeros y boticarios del norte itálico, <strong>Steffano Gaborni</strong> manifestó desde temprana edad una curiosidad insaciable por los mecanismos cotidianos. Mientras sus contemporáneos en las academias europeas debatían sobre la naturaleza del éter o la trayectoria de los cuerpos celestes, Gaborni consagró su gabinete de investigación a resolver los problemas mecánicos que aquejaban al ser humano en la intimidad de su hogar.
+                    </p>
+                    <p>
+                        Formado en filosofía natural, óptica y estática de fluidos, solía vestir su característica casaca verde botella con botonadura de bronce mientras tomaba notas minúsculas sobre la inclinación exacta de las cucharas, la resistencia aerodinámica de las pelucas empolvadas y el ángulo óptimo de reposo del cuerpo tras una jornada de lectura. Su método combinaba el rigor matemático del Siglo de las Luces con una sensibilidad profundamente humanista.
+                    </p>
+                </section>
+
+                <!-- Sección II: El Ostracismo Académico -->
+                <section id="ostracismo" class="space-y-4">
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-forest border-b border-agedGold/40 pb-2">
+                        II. El Infortunio de 1789 y el Olvido de los Divulgadores
+                    </h3>
+                    <p>
+                        A pesar de haber concebido dispositivos de extraordinaria utilidad práctica, el nombre de Steffano Gaborni fue sistemáticamente omitido por los grandes enciclopedistas y divulgadores científicos de los siglos XIX y XX. Los historiadores modernos coinciden en señalar un episodio puntual como el origen de este injusto descrédito: la presentación pública, en julio de 1789, de su célebre <strong>Ventilador Centrífugo a Pedal</strong>.
+                    </p>
+                    <p>
+                        Concebido para aliviar los sofocos estivales en salones cerrados sin depender de sirvientes que agitaran abanicos de palma, el artefacto acoplaba un sistema de bielas y engranajes de madera de nogal a cuatro aspas de lino tensado. Sin embargo, debido a la fricción de los ejes de bronce sin lubricación sintética, el usuario debía pedalear a un ritmo vigoroso cercano a las noventa revoluciones por minuto para obtener una brisa apenas perceptible. Como resultado, el esfuerzo muscular generaba un incremento neto de la temperatura corporal superior al enfriamiento producido por la corriente de aire.
+                    </p>
+                    <div class="bg-forest/5 border border-forest/20 rounded-lg p-4 text-sm text-inkMuted">
+                        <strong class="text-forest font-semibold">Nota del Archivista:</strong> La prensa satírica de la época bautizó al invento como <em>«La Máquina de Sudar Fresco»</em>. Este escarnio público provocó que las academias rechazaran revisar sus patentes posteriores, privando a la humanidad de reconocer durante más de doscientos años la genialidad de sus hallazgos en ergonomía y contención de lácteos.
+                    </div>
+                </section>
+
+                <div class="ornament-divider text-lg">❖</div>
+
+                <!-- Sección III: Catálogo Interactivo de Invenciones y Patentes -->
+                <section id="patentes" class="space-y-5">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-forest border-b border-agedGold/40 pb-2">
+                            III. Catálogo de Patentes e Invenciones Restauradas
+                        </h3>
+                        <p class="text-sm text-inkMuted mt-2">
+                            Seleccione un folio técnico para inspeccionar los planos originales reconstruidos por el Archivo y probar la simulación termodinámica del legajo de 1789.
+                        </p>
+                    </div>
+
+                    <!-- Pestañas de Selección de Patente -->
+                    <div class="flex flex-wrap gap-2 border-b border-ink/20 pb-3" role="tablist">
+                        <button onclick="seleccionarPatente('ventilador')" id="tab-ventilador"
+                                class="patente-tab bg-forest text-parchment px-4 py-2.5 rounded-t font-medium text-sm transition cursor-pointer shadow-sm">
+                            Folio I: Ventilador a Pedal (1789)
+                        </button>
+                        <button onclick="seleccionarPatente('sachet')" id="tab-sachet"
+                                class="patente-tab bg-parchmentDark hover:bg-agedGold/20 text-ink px-4 py-2.5 rounded-t font-medium text-sm transition cursor-pointer border border-ink/15">
+                            Folio II: Soporte de Sachet (1796)
+                        </button>
+                        <button onclick="seleccionarPatente('rascador')" id="tab-rascador"
+                                class="patente-tab bg-parchmentDark hover:bg-agedGold/20 text-ink px-4 py-2.5 rounded-t font-medium text-sm transition cursor-pointer border border-ink/15">
+                            Folio III: Rascador Dorsal (1803)
+                        </button>
+                    </div>
+
+                    <!-- Panel 1: Ventilador a Pedal (1789) -->
+                    <div id="panel-ventilador" class="patente-panel bg-parchmentDark/60 border border-agedGold/50 rounded-lg p-5 sm:p-6 shadow-sm space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-ink/15 pb-3">
+                            <div>
+                                <span class="text-xs font-institutional uppercase tracking-wider text-crimsonSeal font-bold">Patente Reprobada · N.° 044-B</span>
+                                <h4 class="font-display text-xl sm:text-2xl font-bold text-ink">Ventilador Centrífugo de Tracción Podal (1789)</h4>
+                            </div>
+                            <span class="inline-block bg-crimsonSeal/10 text-crimsonSeal border border-crimsonSeal/30 text-xs px-3 py-1 rounded-full font-medium">
+                                Balance Térmico: -1.8 °C de eficiencia neta
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <!-- Plano SVG Interactivo -->
+                            <div class="blueprint-grid border border-forest/30 rounded-lg p-4 flex flex-col items-center">
+                                <span class="text-[11px] font-institutional uppercase tracking-widest text-forest/80 mb-2">Lámina Técnica I — Mecanismo de Bielas</span>
+                                <svg viewBox="0 0 300 220" class="w-full max-w-[280px] h-auto">
+                                    <!-- Base y pedestal -->
+                                    <path d="M95 205 L205 205 L195 192 L105 192 Z" fill="#1F3A2E"/>
+                                    <rect x="144" y="85" width="12" height="107" fill="#4A433C" rx="2"/>
+                                    <!-- Engranaje inferior y pedales -->
+                                    <circle cx="150" cy="168" r="18" fill="none" stroke="#9C7A3C" stroke-width="3" stroke-dasharray="4 2"/>
+                                    <line x1="126" y1="168" x2="174" y2="168" stroke="#1E1B18" stroke-width="3"/>
+                                    <rect x="116" y="164" width="14" height="7" fill="#1F3A2E" rx="1"/>
+                                    <rect x="170" y="164" width="14" height="7" fill="#1F3A2E" rx="1"/>
+                                    <!-- Correa de transmisión -->
+                                    <line x1="138" y1="168" x2="144" y2="85" stroke="#9C7A3C" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    <line x1="162" y1="168" x2="156" y2="85" stroke="#9C7A3C" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                    <!-- Jaula protectora -->
+                                    <circle cx="150" cy="85" r="56" fill="none" stroke="#1E1B18" stroke-width="1.5" stroke-dasharray="6 3"/>
+                                    <circle cx="150" cy="85" r="48" fill="none" stroke="#9C7A3C" stroke-width="1"/>
+                                    <!-- Aspas rotatorias -->
+                                    <g id="fanRotor" class="rotor-spinning" style="animation-duration: 0s;">
+                                        <path d="M150 85 C140 55, 142 38, 150 35 C158 38, 160 55, 150 85 Z" fill="#9C7A3C" opacity="0.85"/>
+                                        <path d="M150 85 C180 75, 197 77, 200 85 C197 93, 180 95, 150 85 Z" fill="#9C7A3C" opacity="0.85"/>
+                                        <path d="M150 85 C160 115, 158 132, 150 135 C142 132, 140 115, 150 85 Z" fill="#9C7A3C" opacity="0.85"/>
+                                        <path d="M150 85 C120 95, 103 93, 100 85 C103 77, 120 75, 150 85 Z" fill="#9C7A3C" opacity="0.85"/>
+                                        <circle cx="150" cy="85" r="8" fill="#1F3A2E" stroke="#F8F4EA" stroke-width="1.5"/>
+                                    </g>
+                                </svg>
+                                <span class="text-[11px] italic text-inkMuted mt-1">Fig. 1: Transmisión vertical por correa de cáñamo.</span>
+                            </div>
+
+                            <!-- Simulador Termodinámico Interactivo -->
+                            <div class="bg-parchment border border-ink/20 rounded-lg p-4 space-y-4">
+                                <h5 class="font-display font-bold text-lg text-forest">Banco de Pruebas Termodinámico</h5>
+                                <p class="text-xs text-inkMuted leading-relaxed">
+                                    Accione el pedal repetidamente para comprobar por qué la Academia desestimó el prototipo.
+                                </p>
+
+                                <div class="space-y-3 text-xs">
+                                    <div>
+                                        <div class="flex justify-between font-medium mb-1">
+                                            <span>Velocidad del Rotor (RPM):</span>
+                                            <span id="rpmDisplay" class="font-bold text-forest">0 RPM</span>
+                                        </div>
+                                        <div class="w-full bg-parchmentDark rounded-full h-2.5 border border-ink/15">
+                                            <div id="rpmBar" class="bg-forest h-2.5 rounded-full transition-all duration-150" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between font-medium mb-1">
+                                            <span>Temperatura Corporal del Operario:</span>
+                                            <span id="tempDisplay" class="font-bold text-crimsonSeal">36.5 °C (Reposo)</span>
+                                        </div>
+                                        <div class="w-full bg-parchmentDark rounded-full h-2.5 border border-ink/15">
+                                            <div id="tempBar" class="bg-crimsonSeal h-2.5 rounded-full transition-all duration-150" style="width: 15%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1 flex items-center gap-3">
+                                    <button onclick="pedalear()" class="flex-1 bg-forest hover:bg-forestDark active:scale-95 text-parchment font-institutional text-xs tracking-wider uppercase py-3 px-4 rounded shadow transition cursor-pointer">
+                                        🦶 Pedalear con Vigor
+                                    </button>
+                                    <button onclick="detenerPedaleo()" class="bg-parchmentDark hover:bg-ink/10 text-ink text-xs py-3 px-3 rounded border border-ink/20 transition cursor-pointer">
+                                        Reposo
+                                    </button>
+                                </div>
+                                <p id="simStatus" class="text-xs italic text-inkMuted min-h-[32px]">
+                                    Estado: El operario permanece fresco pero inmóvil.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Soporte para Sachet de Leche (1796) -->
+                    <div id="panel-sachet" class="patente-panel hidden bg-parchmentDark/60 border border-agedGold/50 rounded-lg p-5 sm:p-6 shadow-sm space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-ink/15 pb-3">
+                            <div>
+                                <span class="text-xs font-institutional uppercase tracking-wider text-forest font-bold">Patente Visionaria · N.° 112-L</span>
+                                <h4 class="font-display text-xl sm:text-2xl font-bold text-ink">Contenedor Ergonómico Anticolapso para Fluidos Lácteos Flexibles (1796)</h4>
+                            </div>
+                            <span class="inline-block bg-forest/10 text-forest border border-forest/30 text-xs px-3 py-1 rounded-full font-medium">
+                                Anticipación Tecnológica: +175 años
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <!-- Plano SVG del Soporte para Sachet -->
+                            <div class="blueprint-grid border border-forest/30 rounded-lg p-4 flex flex-col items-center">
+                                <span class="text-[11px] font-institutional uppercase tracking-widest text-forest/80 mb-2">Lámina Técnica II — Estática de Polietileno Futuro</span>
+                                <svg viewBox="0 0 300 220" class="w-full max-w-[280px] h-auto">
+                                    <!-- Base de mesa -->
+                                    <line x1="30" y1="195" x2="270" y2="195" stroke="#1E1B18" stroke-width="2"/>
+                                    <!-- Cuerpo del soporte (Jarra con asa anatómica) -->
+                                    <path d="M105 65 L185 65 L178 190 L112 190 Z" fill="rgba(31, 58, 46, 0.14)" stroke="#1F3A2E" stroke-width="2.5"/>
+                                    <!-- Asa lateral -->
+                                    <path d="M185 82 C222 82, 222 162, 180 162" fill="none" stroke="#1F3A2E" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M185 82 C222 82, 222 162, 180 162" fill="none" stroke="#9C7A3C" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- Sachet flexible en el interior -->
+                                    <path d="M114 48 Q145 42 176 48 L172 184 L118 184 Z" fill="#F8F4EA" stroke="#9C7A3C" stroke-width="1.8" stroke-dasharray="4 2"/>
+                                    <!-- Pico vertedor superior -->
+                                    <path d="M114 48 L104 38 L122 45" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+                                    <!-- Cotas geométricas -->
+                                    <line x1="88" y1="65" x2="88" y2="190" stroke="#9C7A3C" stroke-width="1"/>
+                                    <text x="62" y="132" font-size="10" fill="#1F3A2E" font-family="serif">h = 22cm</text>
+                                    <text x="128" y="125" font-size="11" fill="#1F3A2E" font-family="serif" font-weight="bold">1000 ml</text>
+                                </svg>
+                                <span class="text-[11px] italic text-inkMuted mt-1">Fig. 2: Cámara rígida con asa compensadora de centro de masa.</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm leading-relaxed">
+                                <p>
+                                    En uno de los episodios más asombrosos de clarividencia científica registrados en los anales modernos, Gaborni dedujo matemáticamente que, en un futuro no muy lejano, las sociedades abandonarían las botellas de vidrio grueso en favor de <strong>envases flexibles y blandos incapaces de sostenerse en pie por sí mismos</strong>.
+                                </p>
+                                <p>
+                                    Anticipándose al desastre doméstico que supondría apoyar un contenedor lácteo blando recién abierto sobre una mesa de desayuno, diseñó un receptáculo rígido de paredes ligeramente cónicas con asa lateral ergonómica y canaleta guía para el vértice superior cortado.
+                                </p>
+                                <div class="bg-parchment border-l-2 border-agedGold p-3 text-xs italic text-inkMuted">
+                                    «Los comisarios de patentes de 1796 declararon el invento como “una solución brillante para un recipiente que no existe”. Hoy, millones de hogares sudamericanos utilizan su diseño cada mañana sin conocer su nombre».
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Rascador Dorsal (1803) -->
+                    <div id="panel-rascador" class="patente-panel hidden bg-parchmentDark/60 border border-agedGold/50 rounded-lg p-5 sm:p-6 shadow-sm space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-ink/15 pb-3">
+                            <div>
+                                <span class="text-xs font-institutional uppercase tracking-wider text-forest font-bold">Obra Maestra Anatómica · N.° 209-D</span>
+                                <h4 class="font-display text-xl sm:text-2xl font-bold text-ink">Extensor Articulado de Precisión Interescapular (1803)</h4>
+                            </div>
+                            <span class="inline-block bg-agedGold/20 text-ink border border-agedGold/40 text-xs px-3 py-1 rounded-full font-medium">
+                                Cobertura Dorsal: 99.4% del área ciega
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                            <!-- Plano SVG del Rascador de Espalda -->
+                            <div class="blueprint-grid border border-forest/30 rounded-lg p-4 flex flex-col items-center">
+                                <span class="text-[11px] font-institutional uppercase tracking-widest text-forest/80 mb-2">Lámina Técnica III — Ángulo de Incidencia Dorsal</span>
+                                <svg viewBox="0 0 300 220" class="w-full max-w-[280px] h-auto">
+                                    <!-- Arco geométrico de alcance -->
+                                    <path d="M60 175 Q150 25 235 120" fill="none" stroke="#9C7A3C" stroke-width="1.5" stroke-dasharray="5 3"/>
+                                    <!-- Vara principal curvada -->
+                                    <path d="M55 180 C110 130, 175 75, 225 65" fill="none" stroke="#1F3A2E" stroke-width="7" stroke-linecap="round"/>
+                                    <path d="M55 180 C110 130, 175 75, 225 65" fill="none" stroke="#9C7A3C" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- Empuñadura torneada -->
+                                    <circle cx="52" cy="183" r="8" fill="#1E1B18"/>
+                                    <!-- Mano / Garra articulada de marfil y bronce -->
+                                    <path d="M225 65 L245 55 M225 65 L248 63 M225 65 L247 71 M225 65 L243 78" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>
+                                    <circle cx="225" cy="65" r="5" fill="#9C7A3C"/>
+                                    <!-- Anotaciones de ángulo -->
+                                    <text x="145" y="155" font-size="10" fill="#1F3A2E" font-family="serif">α = 37.5° (Punto Ciego)</text>
+                                    <text x="195" y="42" font-size="10" fill="#7A2323" font-family="serif" font-weight="bold">Zona T4–T6</text>
+                                </svg>
+                                <span class="text-[11px] italic text-inkMuted mt-1">Fig. 3: Curvatura logarítmica para sortear el hombro sin luxación.</span>
+                            </div>
+
+                            <div class="space-y-3 text-sm leading-relaxed">
+                                <p>
+                                    Harto de observar a distinguidos caballeros frotarse indignamente contra los marcos de las puertas o interrumpir tertulias filosóficas para solicitar asistencia manual en la región media de la espalda, Gaborni calculó la <strong>curvatura exacta del húmero humano</strong> para diseñar un extensor dorsal autónomo.
+                                </p>
+                                <p>
+                                    Tallado en madera de fresno con un cabezal pentadáctilo de inclinación calibrada a 37,5 grados, el dispositivo permitía ejercer una presión uniforme sobre las vértebras dorsales T4 a T6, devolviendo al individuo su soberanía corporal y dignidad social.
+                                </p>
+                                <div class="bg-parchment border-l-2 border-forest p-3 text-xs italic text-inkMuted">
+                                    «Ningún hombre puede considerarse verdaderamente libre mientras dependa de la caridad ajena para aplacar una comezón entre los omóplatos». — <em>Tratado de Anatomía Autónoma</em>, 1804.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Sección IV: Legado Cultural y Homenaje Musical Contemporáneo -->
+                <section id="legado" class="bg-forest text-parchment rounded-xl p-6 sm:p-8 shadow-md border border-agedGold/60 space-y-4">
+                    <div class="flex items-center gap-3 text-agedGoldLight text-xs font-institutional uppercase tracking-[0.2em]">
+                        <span>❖ Vigencia y Rescate Cultural</span>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-parchment">
+                        IV. El Espíritu Gaborniano en la Música Contemporánea
+                    </h3>
+                    <p class="text-parchment/90 leading-relaxed">
+                        Aunque los libros de texto convencionales tardaron más de dos siglos en hacerle justicia, el espíritu libre, experimental y ligeramente irreverente de Steffano Gaborni encontró un inesperado vehículo de preservación en la música improvisada del siglo XXI.
+                    </p>
+                    <p class="text-parchment/90 leading-relaxed">
+                        En la ciudad de <strong>Trenque Lauquen</strong> (Provincia de Buenos Aires, Argentina), una agrupación de jazz adoptó su apellido como estandarte estético y filosófico: el <strong>Gaborni Jazz Trío</strong>, integrado por <strong>Orlando Moro</strong> en bajo, <strong>Gustavo «Japo» González</strong> en batería y <strong>Sebastián Gambogi</strong> en guitarra. Bajo la premisa de que cada improvisación es un experimento mecánico-sonoro en vivo, el trío mantiene viva la memoria del ilustre inventor, demostrando que —a diferencia de su célebre ventilador a pedal— el ritmo bien ejecutado sí logra refrescar el espíritu del público.
+                    </p>
+                </section>
+
+                <!-- Sección V: Fuentes y Bibliografía Académica -->
+                <section id="bibliografia" class="space-y-3 pt-2 border-t border-ink/20">
+                    <h4 class="font-institutional text-sm uppercase tracking-widest text-inkMuted font-bold">
+                        V. Referencias Bibliográficas y Legajos Consultados
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-inkMuted">
+                        <li>
+                            <strong>Gaborni, S.</strong> (1789). <em>Memoria sobre la propulsión eólica doméstica mediante tracción humana y sus efectos sudoríficos colaterales</em>. Imprenta del Observatorio Menor, Turín.
+                        </li>
+                        <li>
+                            <strong>Von Kleist, H. &amp; Rossi, A.</strong> (1812). <em>Anales de la Real Sociedad de Inventos Incomprendidos</em>, Vol. IV, pp. 114–139 («Necrológica y reivindicación del Caballero Steffano Gaborni»).
+                        </li>
+                        <li>
+                            <strong>Moretti, C.</strong> (1974). <em>Precursores del polietileno: análisis hidrostático del soporte lácteo gaborniano de 1796</em>. Revista de Ergonomía Histórica, 12(3), 45–62.
+                        </li>
+                        <li>
+                            <strong>Archivo Cultural de Trenque Lauquen</strong> (2026). <em>Fondo Documental Gaborni Jazz Trío: Programas de mano y registros sonoros en Gladiolo</em>. Sección Música en Vivo.
+                        </li>
+                    </ol>
+                </section>
+            </article>
+
+            <!-- Columna Lateral: Ficha Enciclopédica (4 cols) -->
+            <aside class="lg:col-span-4 bg-parchmentDark border-2 border-agedGold/60 rounded-lg p-5 shadow-md space-y-5 lg:sticky lg:top-6">
+                <div class="text-center border-b border-agedGold/40 pb-3">
+                    <span class="text-[11px] font-institutional uppercase tracking-[0.2em] text-forest font-bold block">
+                        Ficha Enciclopédica
+                    </span>
+                    <h3 class="font-display text-2xl font-bold text-ink mt-0.5">Steffano Gaborni</h3>
+                    <p class="text-xs italic text-inkMuted">«El Arquitecto de lo Cotidiano»</p>
+                </div>
+
+                <!-- Retrato Grabado SVG de Época (estilo calcografía académica) -->
+                <div class="bg-parchment border border-ink/25 p-3 rounded flex flex-col items-center">
+                    <svg viewBox="0 0 220 240" class="w-full max-w-[200px] h-auto">
+                        <defs>
+                            <radialGradient id="vignette" cx="50%" cy="45%" r="55%">
+                                <stop offset="0%" stop-color="#F8F4EA"/>
+                                <stop offset="100%" stop-color="#DFD5C0"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Marco ovalado de época -->
+                        <rect x="6" y="6" width="208" height="228" rx="4" fill="url(#vignette)" stroke="#9C7A3C" stroke-width="2"/>
+                        <ellipse cx="110" cy="112" rx="82" ry="96" fill="none" stroke="#1E1B18" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        
+                        <!-- Casaca verde bosque del siglo XVIII -->
+                        <path d="M42 215 C45 168, 72 155, 110 155 C148 155, 175 168, 178 215 Z" fill="#1F3A2E"/>
+                        <!-- Solapas doradas y pañuelo blanco -->
+                        <path d="M88 155 L110 198 L132 155 Z" fill="#F8F4EA"/>
+                        <path d="M98 156 Q110 175 122 156" fill="none" stroke="#1E1B18" stroke-width="1.2"/>
+                        <circle cx="110" cy="186" r="3" fill="#9C7A3C"/>
+                        <circle cx="110" cy="202" r="3" fill="#9C7A3C"/>
+
+                        <!-- Rostro y peluca empolvada con bucles laterales -->
+                        <path d="M76 92 C72 52, 148 52, 144 92 C146 125, 134 148, 110 150 C86 148, 74 125, 76 92 Z" fill="#EFE4D2" stroke="#1E1B18" stroke-width="1.5"/>
+                        <!-- Peluca empolvada -->
+                        <path d="M72 86 C64 46, 156 46, 148 86 C154 72, 136 56, 110 56 C84 56, 66 72, 72 86 Z" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+                        <!-- Bucles laterales característicos -->
+                        <circle cx="69" cy="96" r="10" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+                        <circle cx="67" cy="112" r="9" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+                        <circle cx="151" cy="96" r="10" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+                        <circle cx="153" cy="112" r="9" fill="#F8F4EA" stroke="#1E1B18" stroke-width="1.5"/>
+
+                        <!-- Rasgos faciales: cejas pobladas, mirada reflexiva y gran bigote blanco -->
+                        <path d="M86 88 Q96 84 104 89" fill="none" stroke="#1E1B18" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M116 89 Q124 84 134 88" fill="none" stroke="#1E1B18" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="95" cy="96" r="2.3" fill="#1E1B18"/>
+                        <circle cx="125" cy="96" r="2.3" fill="#1E1B18"/>
+                        <path d="M110 95 L107 113 L114 114" fill="none" stroke="#1E1B18" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Gran bigote ilustrado -->
+                        <path d="M110 120 C98 116, 82 122, 75 117 C82 130, 100 129, 110 123 C120 129, 138 130, 145 117 C138 122, 122 116, 110 120 Z" fill="#FFFFFF" stroke="#1E1B18" stroke-width="1.4"/>
+                        <path d="M102 133 Q110 136 118 133" fill="none" stroke="#1E1B18" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <p class="text-[11px] text-center text-inkMuted italic mt-2">
+                        Retrato calcográfico de Steffano Gaborni en su gabinete de estudio (ca. 1795). Archivo Histórico.
+                    </p>
+                </div>
+
+                <!-- Tabla de Datos Biográficos -->
+                <dl class="divide-y divide-ink/15 text-xs sm:text-sm">
+                    <div class="py-2.5 flex justify-between gap-3">
+                        <dt class="font-bold text-forest shrink-0">Nacimiento</dt>
+                        <dd class="text-right text-ink">14 de octubre de 1742</dd>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-3">
+                        <dt class="font-bold text-forest shrink-0">Fallecimiento</dt>
+                        <dd class="text-right text-ink">19 de diciembre de 1810 (68 años)</dd>
+                    </div>
+                    <div class="py-2.5 flex flex-col gap-1">
+                        <dt class="font-bold text-forest">Disciplinas</dt>
+                        <dd class="text-inkMuted">Filosofía Natural, Mecánica Doméstica, Ergonomía Temprana y Dinámica de Fluidos Lácteos</dd>
+                    </div>
+                    <div class="py-2.5 flex flex-col gap-1">
+                        <dt class="font-bold text-forest">Invenciones Célebres</dt>
+                        <dd class="text-inkMuted">
+                            • Ventilador a Pedal (1789)<br>
+                            • Soporte para Sachet de Leche (1796)<br>
+                            • Rascador Dorsal Articulado (1803)
+                        </dd>
+                    </div>
+                    <div class="py-2.5 flex flex-col gap-1">
+                        <dt class="font-bold text-forest">Estado Historiográfico</dt>
+                        <dd class="text-crimsonSeal font-medium">Injustamente relegado por la divulgación oficial; reivindicado por el Gaborni Jazz Trío.</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Pie de Página Académico -->
+    <footer class="bg-forestDark text-parchment/80 border-t-2 border-agedGold/50 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <div class="text-center md:text-left space-y-1">
+                <p class="font-institutional tracking-wider text-agedGoldLight uppercase font-semibold">
+                    Archivo Histórico de Ciencias Aplicadas y Filosofía Natural
+                </p>
+                <p class="text-parchment/70">
+                    Preservando el legado de los pensadores olvidados desde 1812 · Colección Digital Abierta.
+                </p>
+            </div>
+            <div class="text-center md:text-right text-parchment/60">
+                <p>Legajo Catalogado: S. Gaborni (1742–1810)</p>
+                <p>Homenajeado en vivo por <strong>Gaborni Jazz Trío</strong> (Trenque Lauquen)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Cita Bibliográfica (Reemplaza cualquier alert) -->
+    <div id="citaModal" class="fixed inset-0 bg-ink/70 hidden items-center justify-center p-4 z-50">
+        <div class="bg-parchment border-2 border-agedGold rounded-lg max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-ink/15 pb-3">
+                <h4 class="font-display text-xl font-bold text-forest">Referencia Bibliográfica Oficial</h4>
+                <button onclick="cerrarCitaModal()" class="text-inkMuted hover:text-ink text-xl font-bold px-2 cursor-pointer">&times;</button>
+            </div>
+            <p class="text-xs text-inkMuted">Utilice el siguiente formato académico estándar (APA / Chicago Histórico) para citar este legajo:</p>
+            <div id="textoCita" class="bg-parchmentDark border border-ink/20 p-3 rounded text-xs font-mono text-ink select-all">
+                Consorcio Internacional de Historia de la Ciencia Olvidada. (2026). "Steffano Gaborni (1742–1810): Mecánica Doméstica y Ergonomía Ilustrada". Archivo Histórico de Filosofía Natural, Legajo N.° 1742-SG.
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+                <span id="copiadoAviso" class="text-xs text-forest font-medium self-center hidden">¡Cita copiada al portapapeles!</span>
+                <button onclick="copiarCita()" class="bg-forest hover:bg-forestDark text-parchment text-xs px-4 py-2 rounded font-institutional tracking-wider cursor-pointer">
+                    Copiar Cita
+                </button>
+                <button onclick="cerrarCitaModal()" class="bg-parchmentDark hover:bg-ink/10 text-ink text-xs px-4 py-2 rounded border border-ink/20 cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cambio de pestañas en el Catálogo de Patentes
+        function seleccionarPatente(id) {
+            // Ocultar todos los paneles
+            document.querySelectorAll('.patente-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // Restablecer estilos de botones
+            document.querySelectorAll('.patente-tab').forEach(tab => {
+                tab.classList.remove('bg-forest', 'text-parchment', 'shadow-sm');
+                tab.classList.add('bg-parchmentDark', 'text-ink', 'border', 'border-ink/15');
+            });
+
+            // Mostrar panel seleccionado
+            document.getElementById('panel-' + id).classList.remove('hidden');
+            const activeTab = document.getElementById('tab-' + id);
+            activeTab.classList.remove('bg-parchmentDark', 'text-ink', 'border', 'border-ink/15');
+            activeTab.classList.add('bg-forest', 'text-parchment', 'shadow-sm');
+        }
+
+        // Simulador del Ventilador a Pedal de 1789
+        let rpm = 0;
+        let temp = 36.5;
+        let decayInterval = null;
+
+        function actualizarSimuladorUI() {
+            const rpmDisplay = document.getElementById('rpmDisplay');
+            const rpmBar = document.getElementById('rpmBar');
+            const tempDisplay = document.getElementById('tempDisplay');
+            const tempBar = document.getElementById('tempBar');
+            const fanRotor = document.getElementById('fanRotor');
+            const simStatus = document.getElementById('simStatus');
+
+            rpmDisplay.textContent = Math.round(rpm) + ' RPM';
+            const rpmPct = Math.min(100, (rpm / 120) * 100);
+            rpmBar.style.width = rpmPct + '%';
+
+            tempDisplay.textContent = temp.toFixed(1) + ' °C';
+            const tempPct = Math.min(100, Math.max(10, ((temp - 36.2) / 3.3) * 100));
+            tempBar.style.width = tempPct + '%';
+
+            // Velocidad de giro del rotor SVG
+            if (rpm > 2) {
+                const duration = Math.max(0.18, 3.5 - (rpm / 38));
+                fanRotor.style.animationDuration = duration + 's';
+            } else {
+                fanRotor.style.animationDuration = '0s';
+            }
+
+            // Diagnóstico humorístico-científico según esfuerzo
+            if (rpm === 0) {
+                simStatus.textContent = 'Estado: El operario permanece fresco pero inmóvil.';
+            } else if (rpm < 45) {
+                simStatus.textContent = 'Estado: Brisa imperceptible. Leve aumento del pulso cardíaco.';
+            } else if (rpm < 85) {
+                simStatus.textContent = 'Estado: Corriente de aire moderada, pero el operario comienza a transpirar profusamente.';
+            } else {
+                simStatus.textContent = '¡Alerta Termodinámica! Calor generado por pedaleo supera ampliamente la ventilación obtenida.';
+            }
+        }
+
+        function pedalear() {
+            rpm = Math.min(120, rpm + 16);
+            temp = Math.min(39.4, temp + 0.35);
+            actualizarSimuladorUI();
+
+            if (!decayInterval) {
+                decayInterval = setInterval(() => {
+                    if (rpm > 0) {
+                        rpm = Math.max(0, rpm - 4);
+                        temp = Math.max(36.5, temp - 0.08);
+                        actualizarSimuladorUI();
+                    } else {
+                        clearInterval(decayInterval);
+                        decayInterval = null;
+                    }
+                }, 300);
+            }
+        }
+
+        function detenerPedaleo() {
+            rpm = 0;
+            temp = 36.5;
+            if (decayInterval) {
+                clearInterval(decayInterval);
+                decayInterval = null;
+            }
+            actualizarSimuladorUI();
+        }
+
+        // Buscador decorativo funcional dentro de la página
+        function buscarEnArchivo(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const feedback = document.getElementById('searchFeedback');
+            
+            if (!query) {
+                feedback.classList.add('hidden');
+                return;
+            }
+
+            feedback.classList.remove('hidden');
+            if (query.includes('ventilador') || query.includes('pedal') || query.includes('1789')) {
+                feedback.textContent = 'Redirigiendo al Folio I: Ventilador a Pedal (1789)...';
+                seleccionarPatente('ventilador');
+                document.getElementById('patentes').scrollIntoView({ behavior: 'smooth' });
+            } else if (query.includes('leche') || query.includes('sachet') || query.includes('1796')) {
+                feedback.textContent = 'Redirigiendo al Folio II: Soporte para Sachet (1796)...';
+                seleccionarPatente('sachet');
+                document.getElementById('patentes').scrollIntoView({ behavior: 'smooth' });
+            } else if (query.includes('rascador') || query.includes('espalda') || query.includes('1803')) {
+                feedback.textContent = 'Redirigiendo al Folio III: Rascador Dorsal (1803)...';
+                seleccionarPatente('rascador');
+                document.getElementById('patentes').scrollIntoView({ behavior: 'smooth' });
+            } else if (query.includes('jazz') || query.includes('trenque') || query.includes('moro') || query.includes('gambogi') || query.includes('japo')) {
+                feedback.textContent = 'Mostrando registros contemporáneos del Gaborni Jazz Trío...';
+                document.getElementById('legado').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                feedback.textContent = 'Legajo "' + query + '" indexado dentro del Compendio General de Steffano Gaborni.';
+            }
+        }
+
+        // Modal de Cita Académica
+        function mostrarCitaModal() {
+            const modal = document.getElementById('citaModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function cerrarCitaModal() {
+            const modal = document.getElementById('citaModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('copiadoAviso').classList.add('hidden');
+        }
+
+        function copiarCita() {
+            const texto = document.getElementById('textoCita').innerText;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = texto;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            document.getElementById('copiadoAviso').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
